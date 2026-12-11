@@ -307,32 +307,32 @@ export const ALL_CHANNELS: VideoItem[] = RAW_CHANNELS.map(c => formatChannelToVi
 export const CATEGORIES: CategorySection[] = [
   {
     id: "cat-ent",
-    title: "🎬 Premium Entertainment, Movies & Dramas",
+    title: "Entertainment, Movies & Dramas",
     videos: CATEGORY_ENTERTAINMENT
   },
   {
     id: "cat-news",
-    title: "🌐 Global News, Local Broadcasts & Weather",
+    title: "Global News & Weather",
     videos: CATEGORY_NEWS
   },
   {
     id: "cat-spiritual",
-    title: "✨ Spiritual, Faith & Religion",
+    title: "Spiritual, Faith & Religion",
     videos: CATEGORY_RELIGION
   },
   {
     id: "cat-indian",
-    title: "🇮🇳 Indian Channels",
+    title: "Indian Channels",
     videos: CATEGORY_INDIAN
   },
   {
     id: "cat-music",
-    title: "🎵 Music & Infotainment",
+    title: "Music & Infotainment",
     videos: CATEGORY_MUSIC
   },
   {
     id: "cat-edu",
-    title: "🧠 Science, Nature & Education",
+    title: "Science, Nature & Education",
     videos: CATEGORY_SCIENCE
   }
 ].filter(cat => cat.videos.length > 0);

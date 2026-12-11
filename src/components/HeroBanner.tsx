@@ -21,44 +21,49 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ featuredVideo, onPlay })
 
   if (!featuredVideo) {
     return (
-      <div id="hero-fallback" className="h-[65vh] sm:h-[70vh] w-full bg-zinc-950 flex items-center justify-center text-zinc-500">
+      <div id="hero-fallback" className="h-[60vh] sm:h-[68vh] w-full bg-zinc-950 flex items-center justify-center text-zinc-500">
         No Content Available
       </div>
     );
   }
 
   return (
-    <div id="hero-banner-container" className="relative h-[68vh] sm:h-[74vh] w-full bg-zinc-950 overflow-hidden">
+    <div id="hero-banner-container" className="relative h-[60vh] sm:h-[68vh] w-full bg-zinc-950 overflow-hidden">
       <img
         src={featuredVideo.cover}
+        referrerPolicy="no-referrer"
+        onError={(e) => {
+          e.currentTarget.style.opacity = '0';
+        }}
         className="w-full h-full object-cover scale-105"
         alt={featuredVideo.title}
       />
       {/* Cinematic dark gradient with frosted transition */}
-      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/80 via-zinc-950/20 to-transparent hidden sm:block" />
+      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/85 via-zinc-950/30 to-transparent hidden sm:block" />
 
       {/* Floating Frosted Glass Hero Card */}
-      <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-8 pb-8 pt-28 flex flex-col items-center sm:items-start text-center sm:text-left">
-        <div className="glass-panel p-5 sm:p-6 rounded-2xl max-w-xl w-full sm:w-auto shadow-2xl backdrop-blur-2xl">
-          {/* Glass Badges */}
-          <div className="flex items-center justify-center sm:justify-start gap-2 mb-3">
-            <div className="inline-flex items-center gap-1.5 bg-red-600/90 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-md shadow-red-600/30">
-              <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
-              LIVE NOW
-            </div>
-            <span className="glass-pill text-[10px] font-bold text-emerald-400 px-2 py-0.5 rounded-full">
-              4K ULTRA HD
+      <div className="absolute inset-x-0 bottom-0 max-w-7xl mx-auto px-4 sm:px-6 pb-7 pt-24 flex flex-col items-center sm:items-start text-center sm:text-left">
+        <div className="glass-panel p-5 sm:p-6 rounded-3xl max-w-xl w-full sm:w-auto shadow-2xl">
+          {/* Unboxed Typographic Metadata */}
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-zinc-300 mb-2.5">
+            <span className="inline-flex items-center gap-1.5 text-red-400 font-bold tracking-wide">
+              <Radio size={12} className="text-red-500 animate-pulse" />
+              Live Broadcast
             </span>
+            <span aria-hidden="true" className="text-zinc-600">·</span>
+            <span className="text-zinc-300 font-medium">{featuredVideo.category}</span>
             {featuredVideo.viewers && (
-              <span className="glass-pill text-[10px] font-mono text-zinc-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                <Radio size={10} className="text-red-400 animate-pulse" />
-                {featuredVideo.viewers.toLocaleString()} watching
-              </span>
+              <>
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span className="tabular-nums text-zinc-300">
+                  {featuredVideo.viewers.toLocaleString()} watching
+                </span>
+              </>
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-2 tracking-tight text-white drop-shadow-md">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-2 tracking-tight text-white drop-shadow-md text-balance">
             {featuredVideo.title}
           </h1>
 
@@ -69,23 +74,25 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ featuredVideo, onPlay })
           <div className="flex gap-3 w-full justify-center sm:justify-start max-w-xs">
             <button
               id="hero-play-button"
+              type="button"
               onClick={() => onPlay(featuredVideo)}
-              className="flex-1 bg-white hover:bg-zinc-100 text-black py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xl transition-all duration-200 cursor-pointer active:scale-95"
+              className="flex-1 min-h-[44px] bg-white hover:bg-zinc-100 text-black py-2.5 px-5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xl transition-all duration-200 cursor-pointer active:scale-95 whitespace-nowrap"
             >
               <Play size={16} fill="currentColor" /> Watch Live
             </button>
             <button
               id="hero-mylist-button"
+              type="button"
               onClick={() => handleToggleMyList(featuredVideo)}
-              className={`flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer active:scale-95 ${
+              className={`flex-1 min-h-[44px] py-2.5 px-5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer active:scale-95 whitespace-nowrap ${
                 isSavedToList
-                  ? 'bg-red-600/30 text-red-200 border border-red-500/40 backdrop-blur-md shadow-lg'
+                  ? 'glass-pill-active text-white'
                   : 'glass-button text-white'
               }`}
             >
               {isSavedToList ? (
                 <>
-                  <Check size={16} className="text-red-400" /> In My List
+                  <Check size={16} className="text-red-300" /> In My List
                 </>
               ) : (
                 <>
@@ -95,15 +102,15 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ featuredVideo, onPlay })
             </button>
           </div>
         </div>
-
-        {/* In-app Toast feedback */}
-        {toastMessage && (
-          <div className="glass-panel mt-3 px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-200 border border-white/20 shadow-xl animate-fade-in flex items-center gap-2">
-            <Check size={13} className="text-emerald-400" />
-            <span>{toastMessage}</span>
-          </div>
-        )}
       </div>
+
+      {/* Non-shifting Toast feedback */}
+      {toastMessage && (
+        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 glass-panel px-4 py-2 rounded-full text-xs font-semibold text-zinc-100 shadow-2xl flex items-center gap-2 whitespace-nowrap">
+          <Check size={13} className="text-emerald-400 shrink-0" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
     </div>
   );
 };

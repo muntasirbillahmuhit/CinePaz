@@ -30,7 +30,20 @@ export interface CategorySection {
   videos: VideoItem[];
 }
 
-export type NavTab = 'home' | 'live' | 'search' | 'playlists';
+export type NavTab = 'home' | 'live' | 'shorts' | 'search' | 'playlists';
+
+export interface ShortItem {
+  id: string;
+  title: string;
+  creator: string;
+  videoUrl: string;
+  posterUrl: string;
+  description: string;
+  likes: number;
+  tags: string[];
+  isLiveClip?: boolean;
+  linkedChannelId?: string;
+}
 
 export interface RouteLatency {
   [index: number]: number;

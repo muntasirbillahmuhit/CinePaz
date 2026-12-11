@@ -49,19 +49,20 @@ export const ChannelRow: React.FC<ChannelRowProps> = ({ title, videos, onPlay })
   };
 
   return (
-    <div className="space-y-2 relative group/row">
-      <div className="px-4 text-base sm:text-lg font-bold text-zinc-100 tracking-tight flex items-center gap-2">
-        <span>{title}</span>
-        <span className="glass-pill text-[10px] text-zinc-400 font-medium px-2 py-0.5 rounded-full select-none shadow-sm">
-          {videos.length} channels
+    <div className="space-y-2.5 relative group/row">
+      <div className="px-4 sm:px-6 text-base sm:text-lg font-bold text-zinc-100 tracking-tight flex items-baseline gap-2">
+        <h2 className="font-display">{title}</h2>
+        <span className="text-xs text-zinc-400 font-medium tabular-nums select-none whitespace-nowrap">
+          · {videos.length} channels
         </span>
       </div>
 
-      <div className="relative px-4">
+      <div className="relative px-4 sm:px-6">
         {canScrollLeft && (
           <button
+            type="button"
             onClick={() => scroll('left')}
-            className="absolute left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 border border-white/20 text-white flex items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl backdrop-blur-xl"
+            className="hidden sm:flex absolute left-8 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full glass-button text-white items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xl"
             aria-label="Scroll Left"
           >
             <ChevronLeft size={20} />
@@ -70,8 +71,9 @@ export const ChannelRow: React.FC<ChannelRowProps> = ({ title, videos, onPlay })
 
         {canScrollRight && (
           <button
+            type="button"
             onClick={() => scroll('right')}
-            className="absolute right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 border border-white/20 text-white flex items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl backdrop-blur-xl"
+            className="hidden sm:flex absolute right-8 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full glass-button text-white items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xl"
             aria-label="Scroll Right"
           >
             <ChevronRight size={20} />
@@ -83,15 +85,16 @@ export const ChannelRow: React.FC<ChannelRowProps> = ({ title, videos, onPlay })
           className="flex overflow-x-auto hide-scrollbar gap-3.5 pb-4 snap-x snap-mandatory will-change-scroll scroll-smooth"
         >
           {videos.map((video, idx) => (
-            <motion.div
+            <motion.button
+              type="button"
               layoutId={`player-container-${video.id}`}
               id={`channel-card-${video.id}`}
               key={video.id}
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1, margin: "100px" }}
-              transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.25), ease: [0.25, 0.1, 0.25, 1] }}
-              className="relative flex-none w-[170px] sm:w-[230px] aspect-[16/9] rounded-xl overflow-hidden snap-start cursor-pointer group active:scale-95 transition-all duration-250 shadow-lg shadow-black/60 border border-white/10 hover:border-white/25 hover:shadow-2xl hover:shadow-black/80"
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2), ease: [0.25, 0.1, 0.25, 1] }}
+              className="relative flex-none w-[196px] sm:w-[240px] aspect-[16/9] rounded-2xl overflow-hidden snap-start cursor-pointer group active:scale-95 transition-all duration-200 shadow-xl shadow-black/50 border border-white/12 hover:border-white/30 text-left"
               onClick={() => onPlay(video)}
             >
               <ChannelLogo
@@ -102,35 +105,34 @@ export const ChannelRow: React.FC<ChannelRowProps> = ({ title, videos, onPlay })
               />
 
               {video.isLive && (
-                <div className="absolute top-2 left-2 bg-red-600/90 backdrop-blur-md border border-red-500/40 shadow text-[9px] font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1 z-10 text-white">
+                <div className="absolute top-2.5 left-2.5 bg-red-600/90 backdrop-blur-xl border border-red-400/35 shadow text-[9px] font-extrabold px-2 py-0.5 rounded-md flex items-center gap-1 z-10 text-white tracking-wide">
                   <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
                   LIVE
                 </div>
               )}
 
-              {/* Glass Frosted Overlay Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent mt-auto opacity-90 group-hover:opacity-100 transition-opacity" />
+              {/* Measured Bottom Gradient Scrim */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
 
-              {/* Card Metadata with subtle glass backdrop */}
-              <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-3 bg-black/40 backdrop-blur-sm border-t border-white/5">
+              {/* Clean Single-Layer Card Metadata */}
+              <div className="absolute bottom-0 left-0 right-0 p-3 z-10">
                 <p className="text-xs sm:text-sm font-bold text-white truncate drop-shadow-sm">
                   {video.title}
                 </p>
                 {video.viewers && (
-                  <p className="text-[10px] sm:text-xs text-zinc-400 font-medium flex items-center gap-1 mt-0.5">
-                    <span className="w-1 h-1 rounded-full bg-red-500 inline-block" />
+                  <p className="text-[11px] text-zinc-300/90 font-medium tabular-nums mt-0.5 truncate">
                     {video.viewers.toLocaleString()} watching
                   </p>
                 )}
               </div>
 
               {/* Play Button Hover with Frosted Glass Ring */}
-              <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-10 h-10 rounded-full bg-black/70 border border-white/25 backdrop-blur-xl flex items-center justify-center shadow-xl shadow-black">
+              <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-20">
+                <div className="w-11 h-11 rounded-full bg-white/15 border border-white/30 backdrop-blur-2xl flex items-center justify-center shadow-2xl shadow-black">
                   <Play size={16} fill="white" className="text-white ml-0.5" />
                 </div>
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
       </div>

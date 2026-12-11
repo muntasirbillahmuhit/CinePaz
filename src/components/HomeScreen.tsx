@@ -72,7 +72,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onPlay, searchQuery, set
   if (uniqueCustomChannels.length > 0) {
     allCategories.unshift({
       id: 'cat-custom-playlists',
-      title: '📺 Custom Playlists (M3U / M3U8)',
+      title: 'Custom Library',
       videos: uniqueCustomChannels
     });
   }
@@ -124,8 +124,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onPlay, searchQuery, set
 
       <div
         id="main-content-area"
-        className={`space-y-8 pb-6 transition-all duration-300 ${
-          isSearching ? 'pt-[90px] px-4' : 'mt-6'
+        className={`max-w-7xl mx-auto space-y-8 pb-6 transition-all duration-300 ${
+          isSearching ? 'pt-[90px] px-4 sm:px-6' : 'mt-6'
         }`}
       >
         {isSearching && (
@@ -149,16 +149,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onPlay, searchQuery, set
           <>
             {isSearching && activeFeatured && isFeaturedMatch && (
               <div id="featured-search-match-section" className="mb-8 max-w-4xl mx-auto">
-                <div className="text-[10px] font-extrabold text-red-500 uppercase tracking-widest flex items-center gap-1.5 mb-2 ml-1">
+                <div className="text-[11px] font-extrabold text-red-400 uppercase tracking-widest flex items-center gap-1.5 mb-2 ml-1">
                   <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
-                  Top Match • Live Featured
+                  Top Match · Live Featured
                 </div>
                 <div
                   id="featured-search-card"
                   onClick={() => onPlay(activeFeatured!)}
-                  className="relative flex flex-col md:flex-row items-stretch bg-zinc-900/40 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl overflow-hidden cursor-pointer group transition-all duration-300 p-2 gap-4"
+                  className="relative flex flex-col md:flex-row items-stretch glass-card glass-card-hover rounded-2xl overflow-hidden cursor-pointer group p-2.5 gap-4"
                 >
-                  <div className="relative w-full md:w-80 aspect-[16/9] md:aspect-video rounded-lg overflow-hidden flex-shrink-0 bg-zinc-950">
+                  <div className="relative w-full md:w-80 aspect-[16/9] md:aspect-video rounded-xl overflow-hidden flex-shrink-0 bg-zinc-950">
                     <ChannelLogo
                       name={activeFeatured.title}
                       category={activeFeatured.category}
@@ -174,14 +174,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onPlay, searchQuery, set
 
                   <div className="p-2 flex flex-col justify-between flex-grow">
                     <div>
-                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-red-500 transition duration-300">
+                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-red-400 transition duration-300 font-display">
                         {activeFeatured.title}
                       </h3>
-                      <div className="flex items-center gap-3 mt-1 mb-2 text-xs text-zinc-400 font-semibold">
-                        <span className="text-green-500 font-bold">New</span>
-                        <span className="bg-zinc-800 px-1 py-0.5 rounded text-[9px] text-zinc-300">
-                          HD
-                        </span>
+                      <div className="flex items-center gap-2 mt-1 mb-2 text-xs text-zinc-400 font-semibold tabular-nums">
+                        <span className="text-emerald-400 font-bold">HD Live</span>
+                        <span aria-hidden="true" className="text-zinc-600">·</span>
                         <span>{activeFeatured.viewers?.toLocaleString()} watching</span>
                       </div>
                       <p className="text-xs sm:text-sm text-zinc-400 line-clamp-3 leading-relaxed">
@@ -190,14 +188,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onPlay, searchQuery, set
                     </div>
 
                     {activeFeatured.tags && (
-                      <div className="flex flex-wrap gap-1.5 mt-3">
+                      <div className="flex flex-wrap gap-2 mt-3 text-[11px] text-zinc-400 font-medium">
                         {activeFeatured.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[9px] bg-zinc-800/70 text-zinc-300 px-2 py-0.5 rounded font-semibold tracking-wide"
-                          >
-                            #{tag}
-                          </span>
+                          <span key={tag}>#{tag}</span>
                         ))}
                       </div>
                     )}
@@ -228,9 +221,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onPlay, searchQuery, set
               isSearching && (
                 <div
                   id="no-results-placeholder"
-                  className="flex flex-col items-center justify-center py-16 px-4 text-center bg-zinc-900/20 border border-zinc-900/60 rounded-2xl max-w-md mx-auto"
+                  className="flex flex-col items-center justify-center py-16 px-4 text-center glass-panel rounded-2xl max-w-md mx-auto"
                 >
-                  <Search size={36} className="text-zinc-600 mb-4 animate-pulse" />
+                  <Search size={36} className="text-zinc-500 mb-4" />
                   <h3 className="text-base font-bold text-zinc-200">No channels found</h3>
                   <p className="text-xs text-zinc-400 max-w-xs mt-2 leading-relaxed">
                     We couldn't find any channels matching{' '}
@@ -240,7 +233,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onPlay, searchQuery, set
                   <button
                     id="reset-search-btn"
                     onClick={() => setSearchQuery('')}
-                    className="mt-5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-full shadow-lg active:scale-95 transition cursor-pointer"
+                    className="min-h-[40px] mt-5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-full shadow-lg active:scale-95 transition cursor-pointer"
                   >
                     Clear Search
                   </button>
@@ -249,7 +242,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onPlay, searchQuery, set
             )}
 
             {/* Clean subtle footer */}
-            <div className="pt-10 pb-4 border-t border-zinc-900/40 flex items-center justify-center select-none text-center">
+            <div className="pt-10 pb-4 border-t border-white/5 flex items-center justify-center select-none text-center">
               <p className="text-[11px] text-zinc-500 font-medium tracking-wide">
                 Live TV Streams
               </p>

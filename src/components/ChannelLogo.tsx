@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Award,
   CircleHelp,
@@ -126,17 +126,20 @@ export const ChannelLogo: React.FC<ChannelLogoProps> = ({
   logoUrl,
   className = "w-full h-full"
 }) => {
-  if (!isGenericOrPlaceholder(logoUrl) && logoUrl) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [logoUrl]);
+
+  if (!isGenericOrPlaceholder(logoUrl) && logoUrl && !imgError) {
     return (
       <img
         src={logoUrl}
         alt={name}
+        referrerPolicy="no-referrer"
         className={`${className} object-cover`}
-        onError={(e) => {
-          e.currentTarget.style.display = 'none';
-          const sibling = e.currentTarget.nextElementSibling as HTMLElement | null;
-          if (sibling) sibling.style.display = 'flex';
-        }}
+        onError={() => setImgError(true)}
       />
     );
   }
@@ -147,32 +150,20 @@ export const ChannelLogo: React.FC<ChannelLogoProps> = ({
     <div
       className={`${className} relative flex flex-col items-center justify-center p-3 select-none overflow-hidden bg-gradient-to-br ${gradientClasses} ${accentBorder} border`}
     >
-      <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-white/5" />
-      <div className="absolute top-0 bottom-0 left-4 w-[1px] bg-white/5 pointer-events-none" />
-
-      <div className="absolute top-2 right-2 p-1 rounded-md bg-black/30 backdrop-blur-sm z-10 flex items-center justify-center border border-white/5 shadow-inner">
-        <IconComponent size={11} className="text-white/60" />
+      <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px] pointer-events-none" />
+      <div className="absolute top-2.5 right-2.5 p-1 rounded-md bg-black/30 backdrop-blur-sm z-10 flex items-center justify-center border border-white/10">
+        <IconComponent size={12} className="text-white/70" />
       </div>
 
-      <div className="absolute top-2.5 left-2.5 flex items-center gap-1 bg-black/40 px-1.5 py-0.5 rounded-sm border border-white/5">
-        <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
-        <span className="text-[7px] font-extrabold tracking-widest text-zinc-400">TV</span>
-      </div>
-
-      <div className="text-center mt-3 flex flex-col items-center justify-center z-10 px-2">
-        <div className="text-sm sm:text-base font-black text-white tracking-tighter uppercase drop-shadow-md font-sans">
+      <div className="text-center flex flex-col items-center justify-center z-10 px-2">
+        <div className="text-sm sm:text-base font-black text-white tracking-tight uppercase drop-shadow-md font-display">
           {line1}
         </div>
         {line2 && (
-          <div className="text-[9px] sm:text-[10px] font-bold text-zinc-300/90 tracking-wide uppercase mt-0.5 bg-black/35 px-1.5 py-0.5 rounded border border-white/5">
+          <div className="text-[10px] font-bold text-zinc-200/90 tracking-wide uppercase mt-1 bg-black/35 px-2 py-0.5 rounded border border-white/10">
             {line2}
           </div>
         )}
-      </div>
-
-      <div className="absolute -bottom-4 -left-3 text-zinc-500/10 font-black text-4xl select-none uppercase pointer-events-none tracking-widest leading-none">
-        LIVE
       </div>
     </div>
   );

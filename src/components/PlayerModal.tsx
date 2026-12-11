@@ -577,8 +577,9 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ video, onClose, onSele
           {/* Fallback Unmute Banner if muted on autoplay */}
           {isMuted && isPlaying && (
             <button
+              type="button"
               onClick={handleToggleMute}
-              className="absolute top-16 left-4 z-30 bg-black/80 hover:bg-black text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-white/20 backdrop-blur-md shadow-lg cursor-pointer transition animate-bounce"
+              className="absolute top-16 left-4 z-30 glass-panel hover:bg-black/80 text-white text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow-lg cursor-pointer transition"
             >
               <VolumeX size={14} className="text-red-400" /> Tap to Unmute
             </button>
@@ -761,21 +762,18 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ video, onClose, onSele
             <div className="space-y-3 border-b border-white/10 pb-6">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-red-400 text-[10px] uppercase tracking-widest font-bold bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded">
-                      Live Broadcast
-                    </span>
-                    <span className="text-zinc-400 text-[10px] uppercase tracking-widest font-medium bg-zinc-800/50 px-2 py-0.5 rounded">
-                      {currentVideo.category}
-                    </span>
+                  <div className="flex items-center gap-2 mb-2 text-[11px] uppercase tracking-widest font-bold">
+                    <span className="text-red-400">Live Broadcast</span>
+                    <span aria-hidden="true" className="text-zinc-600">·</span>
+                    <span className="text-zinc-400 font-semibold">{currentVideo.category}</span>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight font-display text-balance">
                     {currentVideo.title}
                   </h1>
                 </div>
 
-                {/* Channel / Provider Pill */}
-                <div className="flex items-center gap-3 bg-zinc-900/50 border border-white/5 p-2 pr-4 rounded-full shadow-inner w-max">
+                {/* Channel / Provider Info */}
+                <div className="flex items-center gap-3 glass-card p-2 pr-4 rounded-full w-max shrink-0">
                   <div className="w-10 h-10 rounded-full overflow-hidden bg-zinc-800 shrink-0 border border-white/10">
                     <ChannelLogo
                       name={currentVideo.title}
@@ -783,53 +781,56 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ video, onClose, onSele
                       logoUrl={currentVideo.thumbnail}
                     />
                   </div>
-                  <div className="flex flex-col">
+                  <div className="flex flex-col min-w-0">
                     <div className="flex items-center gap-1 font-bold text-sm text-zinc-100">
-                      {currentVideo.title}
-                      <CheckCircle2 size={12} className="text-amber-500 fill-amber-500/20" />
+                      <span className="truncate max-w-[180px]">{currentVideo.title}</span>
+                      <CheckCircle2 size={12} className="text-amber-500 fill-amber-500/20 shrink-0" />
                     </div>
-                    <span className="text-[10px] text-zinc-500 font-medium">Verified Source</span>
+                    <span className="text-[10px] text-zinc-400 font-medium">Verified Source</span>
                   </div>
                 </div>
               </div>
 
               {/* Viewers & Action Row */}
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <div className="flex items-center gap-4 text-xs font-medium text-zinc-400">
-                  <span className="flex items-center gap-1.5 bg-black/30 px-3 py-1.5 rounded-lg border border-white/5">
-                    <Radio size={14} className="text-red-500 animate-pulse" />
-                    <span className="text-white font-bold">{(currentVideo.viewers || 15000).toLocaleString()}</span>
-                    <span>watching now</span>
-                  </span>
+                <div className="flex items-center gap-2 text-xs font-medium text-zinc-400 tabular-nums">
+                  <Radio size={14} className="text-red-500 animate-pulse" />
+                  <span className="text-white font-bold">{(currentVideo.viewers || 15000).toLocaleString()}</span>
+                  <span>watching now</span>
                 </div>
 
                 <div className="flex items-center gap-2">
                   {/* Share & Save */}
                   <button
+                    type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(window.location.href);
                       showToast('Link copied to clipboard!');
                     }}
-                    className="flex items-center justify-center w-10 h-10 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition border border-white/5"
+                    className="flex items-center justify-center w-11 h-11 rounded-full glass-button text-zinc-200 hover:text-white cursor-pointer"
                     title="Share"
+                    aria-label="Share"
                   >
                     <Share2 size={16} />
                   </button>
                   <button
+                    type="button"
                     onClick={() => {
                       setIsSaved(!isSaved);
                       showToast(isSaved ? 'Removed from favorites' : 'Added to favorites');
                     }}
-                    className="flex items-center justify-center w-10 h-10 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition border border-white/5"
+                    className="flex items-center justify-center w-11 h-11 rounded-full glass-button text-zinc-200 hover:text-white cursor-pointer"
                     title="Favorite"
+                    aria-label="Favorite"
                   >
                     <Bookmark size={16} className={isSaved ? 'fill-amber-400 text-amber-400' : ''} />
                   </button>
                   
                   {/* Server Route Control */}
                   <button
+                    type="button"
                     onClick={() => setShowServerDrawer(true)}
-                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/30 transition shadow-lg shadow-amber-500/10 font-bold text-xs"
+                    className="min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/35 transition shadow-lg shadow-amber-500/10 font-bold text-xs whitespace-nowrap cursor-pointer tabular-nums"
                   >
                     <Globe size={14} />
                     <span>Route {activeUrlIndex + 1}</span>
@@ -841,14 +842,14 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ video, onClose, onSele
             {/* Description Card */}
             <div
               onClick={() => setShowDescription(!showDescription)}
-              className="bg-zinc-900/30 border border-white/5 hover:border-white/10 rounded-2xl p-5 text-sm text-zinc-300 transition cursor-pointer space-y-3"
+              className="glass-card glass-card-hover rounded-2xl p-5 text-sm text-zinc-300 cursor-pointer space-y-3"
             >
               <div className="flex items-center justify-between font-bold text-white">
                 <span className="flex items-center gap-2">
                   <Activity size={16} className="text-zinc-400" />
                   Stream Details
                 </span>
-                <span className="text-xs text-zinc-500 flex items-center gap-1 bg-black/40 px-2 py-1 rounded-md">
+                <span className="text-xs text-zinc-400 flex items-center gap-1 bg-black/40 px-2.5 py-1 rounded-lg">
                   {showDescription ? 'Show less' : 'Read more'}
                   {showDescription ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                 </span>
@@ -869,11 +870,12 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ video, onClose, onSele
                   <p>
                     <strong className="text-zinc-200">Category:</strong> {currentVideo.category}
                   </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <span className="glass-pill text-red-400 px-2 py-0.5 rounded-full">#LiveStream</span>
-                    <span className="glass-pill text-red-400 px-2 py-0.5 rounded-full">#{currentVideo.category.replace(/\s+/g, '')}</span>
-                    <span className="glass-pill text-zinc-400 px-2 py-0.5 rounded-full">#LiveTV</span>
-                    <span className="glass-pill text-zinc-400 px-2 py-0.5 rounded-full">#BengaliTelevision</span>
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-zinc-400">
+                    <span className="text-red-400 font-medium">#LiveStream</span>
+                    <span aria-hidden="true" className="text-zinc-600">·</span>
+                    <span className="text-red-400 font-medium">#{currentVideo.category.replace(/\s+/g, '')}</span>
+                    <span aria-hidden="true" className="text-zinc-600">·</span>
+                    <span>#LiveTV</span>
                   </div>
                 </div>
               )}
@@ -892,9 +894,10 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ video, onClose, onSele
                 { id: 'movies', label: 'Movies' }
               ].map((chip) => (
                 <button
+                  type="button"
                   key={chip.id}
                   onClick={() => setSelectedFilter(chip.id as any)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0 active:scale-95 ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0 active:scale-95 ${
                     selectedFilter === chip.id
                       ? 'glass-pill-active text-white'
                       : 'glass-button text-zinc-400 hover:text-zinc-200'
@@ -908,9 +911,9 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ video, onClose, onSele
             {/* Section Header */}
             <div className="flex items-center justify-between pt-1">
               <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                <Sparkles size={12} className="text-amber-400" /> Up Next • Live Channels
+                <Sparkles size={12} className="text-amber-400" /> Up Next · Live Channels
               </span>
-              <span className="text-[11px] text-zinc-500 font-mono">
+              <span className="text-[11px] text-zinc-400 font-mono tabular-nums">
                 {filteredRecommendations.length} available
               </span>
             </div>
@@ -1108,9 +1111,9 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({ video, onClose, onSele
                 </div>
               </div>
 
-              <div className="text-[9px] text-zinc-400 font-semibold font-mono border-t border-zinc-800 pt-3 flex justify-between items-center bg-[#181818]">
-                <span>Adaptive HLS Engine</span>
-                <span>StreamCore v1.4</span>
+              <div className="text-[11px] text-zinc-400 font-medium border-t border-white/10 pt-3 flex justify-between items-center">
+                <span>Adaptive HLS Playback</span>
+                <span>Auto-Failover Active</span>
               </div>
             </motion.div>
           </>
